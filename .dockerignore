@@ -1,0 +1,16 @@
+# Kept out of the build context, so no image layer can hold them.
+secrets
+tests
+fixes
+build-secret
+.git
+.venv
+.pytest_cache
+__pycache__
+*.tar
+*.db
+*.md
+.gitignore
+.python-version
+compose.yaml
+layers.py

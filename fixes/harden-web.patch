@@ -1,0 +1,12 @@
+--- compose.yaml
++++ compose.yaml
+@@ -13,2 +13,9 @@
+       - db_password
++    read_only: true
++    cap_drop:
++      - ALL
++    security_opt:
++      - no-new-privileges:true
++    mem_limit: 128m
++    pids_limit: 64
+     depends_on:

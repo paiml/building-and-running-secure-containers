@@ -1,0 +1,15 @@
+--- Dockerfile
++++ Dockerfile
+@@ -6,9 +6,8 @@
+ 
+-FROM python:3.13.18-slim-trixie
+-RUN useradd --uid 1000 app
++FROM gcr.io/distroless/python3-debian13:nonroot
+ WORKDIR /app
+ COPY --from=build /app/.venv/lib/python3.13/site-packages deps
+-COPY --from=build --chown=1000 /data /data
++COPY --from=build --chown=65532 /data /data
+ COPY app.py report.py ./
+-USER 1000
++USER 65532
+ ENV PYTHONPATH=/app/deps HOST=0.0.0.0 DB_PATH=/data/notes.db

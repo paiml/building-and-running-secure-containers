@@ -1,0 +1,7 @@
+--- Dockerfile
++++ Dockerfile
+@@ -3,3 +3,3 @@
+ COPY . .
+-RUN pip install uv && uv sync --frozen --no-dev
++RUN pip install --no-cache-dir uv==0.9.18 && uv sync --frozen --no-dev
+ RUN rm -rf secrets

@@ -1,0 +1,23 @@
+--- compose.yaml
++++ compose.yaml
+@@ -14,2 +14,5 @@
+         condition: service_healthy
++    networks:
++      - front
++      - back
+ 
+@@ -20,4 +23,4 @@
+       POSTGRES_PASSWORD: not-a-real-password-just-practice
+-    ports:
+-      - "5432:5432"
++    networks:
++      - back
+     volumes:
+@@ -29,2 +32,7 @@
+ 
++networks:
++  front:
++  back:
++    internal: true
++
+ volumes:
